@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CareerTrack — Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&family=Material+Symbols+Outlined:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Reddit Sans', system-ui, sans-serif;
+    color: #44464f;
+    background: #ffffff;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; }
+  img { max-width: 100%; display: block; }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display { font-family: 'Schibsted Grotesk', 'Reddit Sans', sans-serif; color: #001038; }
+  .container { width: 100%; max-width: 1216px; margin: 0 auto; padding: 0 32px; }
+  section { border-bottom: 1px solid rgba(197,198,208,0.5); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 14px;
+    letter-spacing: 0.1px; cursor: pointer; border: none; white-space: nowrap;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(90deg, #2563eb, #7c3aed); color: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+  .btn-secondary { background: #eef0ff; color: #0051d5; }
+  .btn-white { background: #fff; color: #001038; }
+  .btn-ghost { background: transparent; color: #001038; border: 1px solid #c5c6d0; }
+  .btn-sm { padding: 10px 18px; font-size: 14px; }
+
+  /* Navigation */
+  header { background: rgba(255,255,255,0.95); border-bottom: 1px solid rgba(197,198,208,0.6); position: sticky; top: 0; z-index: 50; }
+  .nav { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(0,16,56,.08); display: grid; place-items: center; color: #0051d5; }
+  .brand-name { font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; font-size: 18px; color: #001038; letter-spacing: -0.45px; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-weight: 600; font-size: 14px; color: #44464f; }
+  .nav-links a:hover { color: #0051d5; }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .nav-signin { font-weight: 600; font-size: 14px; color: #001038; padding: 10px 14px; }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; color: #001038; }
+
+  /* Hero */
+  .hero { background: #fff; padding: 80px 0 97px; overflow: hidden; }
+  .hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+    background: #eef0ff; color: #0051d5; font-size: 12px; font-weight: 600; letter-spacing: 0.2px;
+  }
+  .hero h1 { font-size: 60px; line-height: 1.1; letter-spacing: -1.5px; max-width: 900px; font-weight: 700; }
+  .hero h1 span { background: linear-gradient(90deg, #2563eb, #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 18px; max-width: 640px; color: #44464f; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .hero-meta { font-size: 13px; color: #44464f; }
+
+  /* Dashboard mockup */
+  .mockup {
+    width: 100%; max-width: 1000px; margin-top: 56px; border-radius: 16px; overflow: hidden;
+    background: #fff; border: 1px solid #e5eeff; box-shadow: 0 20px 50px -12px rgba(15,37,87,.12), 0 4px 16px -4px rgba(15,37,87,.06);
+    text-align: left;
+  }
+  .browser-bar { background: #f8f9ff; border-bottom: 1px solid #e5eeff; padding: 12px 16px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #c5c6d0; }
+  .url-pill { margin-left: 16px; background: #fff; border: 1px solid #e5eeff; border-radius: 8px; padding: 4px 12px; font-size: 12px; color: #44464f; flex: 1; max-width: 360px; }
+  .workspace { display: grid; grid-template-columns: 180px 1fr; min-height: 380px; }
+  .sidebar { background: #0b1c30; color: #dbe1ff; padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .sidebar .item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: 13px; color: #c5c6d0; }
+  .sidebar .item.active { background: rgba(255,255,255,.1); color: #fff; }
+  .sidebar .item .material-symbols-outlined { font-size: 18px; }
+  .canvas { padding: 20px; background: #f8f9ff; }
+  .canvas h4 { font-family: 'Schibsted Grotesk', sans-serif; color: #001038; font-size: 16px; margin-bottom: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: #fff; border: 1px solid #e5eeff; border-radius: 12px; padding: 14px; }
+  .kpi small { font-size: 11px; color: #44464f; display: block; }
+  .kpi strong { font-family: 'Schibsted Grotesk', sans-serif; font-size: 22px; color: #001038; }
+  .kpi em { font-style: normal; font-size: 11px; color: #047857; display: block; }
+  .table { background: #fff; border: 1px solid #e5eeff; border-radius: 12px; overflow: hidden; }
+  .trow { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 8px; padding: 10px 14px; font-size: 12px; align-items: center; border-top: 1px solid #eef0ff; }
+  .trow.head { border-top: none; background: #f8f9ff; font-weight: 600; color: #001038; }
+  .co { display: flex; align-items: center; gap: 8px; }
+  .avatar { width: 26px; height: 26px; border-radius: 6px; background: #eef0ff; color: #0051d5; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .pill-blue { background: #eff4ff; color: #0051d5; }
+  .pill-green { background: #ecfdf5; color: #047857; }
+  .pill-amber { background: #fffbeb; color: #92400e; }
+  .pill-violet { background: #f7edff; color: #7c3aed; }
+
+  /* Stats */
+  .stats { background: #f8f9ff; padding: 80px 0; }
+  .section-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 48px; }
+  .section-head h2 { font-size: 40px; line-height: 1.15; letter-spacing: -0.9px; max-width: 760px; font-weight: 700; }
+  .section-head p { max-width: 640px; font-size: 17px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .stat-card { background: #fff; border: 1px solid #e5eeff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px -4px rgba(15,37,87,.06); }
+  .stat-card .num { font-family: 'Schibsted Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #0051d5; letter-spacing: -0.9px; }
+  .stat-card h3 { font-size: 18px; margin: 6px 0 8px; }
+  .stat-card p { font-size: 14px; }
+
+  /* Feature split sections */
+  .split { padding: 96px 0; background: #fff; }
+  .split.alt { background: #f8f9ff; }
+  .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .split-grid.reverse .split-copy { order: 2; }
+  .split-copy h2 { font-size: 40px; line-height: 1.15; letter-spacing: -0.9px; font-weight: 700; margin: 12px 0 16px; }
+  .split-copy > p { font-size: 17px; margin-bottom: 24px; }
+  .checks { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .checks li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .checks .material-symbols-outlined { color: #047857; font-size: 20px; margin-top: 1px; }
+  .card { background: #fff; border: 1px solid #e5eeff; border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px -12px rgba(15,37,87,.1), 0 4px 16px -4px rgba(15,37,87,.06); }
+  .card h4 { font-family: 'Schibsted Grotesk', sans-serif; font-size: 16px; color: #001038; margin-bottom: 4px; }
+  .card .sub { font-size: 13px; }
+  .tablist { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #eef0ff; color: #44464f; border: none; cursor: pointer; }
+  .tab.active { background: #0051d5; color: #fff; }
+  .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .role { background: #fff; border: 1px solid #e5eeff; border-radius: 12px; padding: 14px; }
+  .role .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .role .co-tag { width: 30px; height: 30px; border-radius: 8px; background: #eef0ff; color: #0051d5; font-weight: 700; font-size: 11px; display: grid; place-items: center; }
+  .role h5 { font-size: 14px; color: #001038; }
+  .role small { font-size: 12px; display: block; margin-top: 4px; }
+  .role-foot { display: flex; justify-content: space-between; font-size: 12px; margin-top: 10px; }
+  .co-card { padding: 22px; }
+  .co-card .head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .co-card .logo { width: 44px; height: 44px; border-radius: 10px; background: #001038; color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .co-card .detail { border-top: 1px solid #eef0ff; padding-top: 12px; margin-top: 12px; font-size: 13px; }
+  .row-flex { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .mini-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .mini-list div { background: #fff; border: 1px solid #e5eeff; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .mini-list strong { color: #001038; font-size: 14px; display: block; }
+  .mini-list span { font-size: 12px; }
+
+  /* Pipeline */
+  .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .stage { background: #fff; border: 1px solid #e5eeff; border-radius: 12px; padding: 12px; min-height: 260px; display: flex; flex-direction: column; gap: 10px; }
+  .stage-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #001038; }
+  .stage-head .count { background: #eef0ff; color: #0051d5; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+  .job { background: #f8f9ff; border: 1px solid #e5eeff; border-radius: 10px; padding: 10px; font-size: 12px; }
+  .job strong { display: block; color: #001038; font-size: 12px; margin-bottom: 2px; }
+
+  /* Analytics */
+  .analytics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .bars { display: flex; align-items: flex-end; gap: 14px; height: 180px; padding-top: 12px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .bar { width: 100%; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #2563eb, #7c3aed); }
+  .bar-col small { font-size: 11px; }
+  .rate-row { display: flex; gap: 16px; margin-top: 16px; }
+  .rate { flex: 1; background: #f8f9ff; border-radius: 12px; padding: 14px; }
+  .rate strong { font-family: 'Schibsted Grotesk', sans-serif; font-size: 28px; color: #001038; }
+  .rate small { display: block; font-size: 12px; }
+  .funnel { display: flex; flex-direction: column; gap: 12px; }
+  .funnel-row { font-size: 13px; }
+  .funnel-row .label { display: flex; justify-content: space-between; margin-bottom: 4px; color: #001038; font-weight: 600; }
+  .funnel-bar { height: 12px; border-radius: 999px; background: #eef0ff; overflow: hidden; }
+  .funnel-bar span { display: block; height: 100%; background: linear-gradient(90deg, #2563eb, #7c3aed); border-radius: 999px; }
+
+  /* Calendar */
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 12px; margin-top: 10px; }
+  .cal-grid .d { padding: 6px 0; border-radius: 8px; color: #001038; }
+  .cal-grid .d.hit { background: #0051d5; color: #fff; font-weight: 700; }
+  .cal-grid .dow { color: #44464f; font-weight: 600; }
+  .event { border-left: 3px solid #0051d5; background: #f8f9ff; padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 13px; }
+  .event strong { color: #001038; display: block; }
+  .task { display: flex; gap: 10px; align-items: center; font-size: 13px; padding: 6px 0; }
+  .task .material-symbols-outlined { color: #0051d5; font-size: 18px; }
+  .sync-badge { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: #047857; background: #ecfdf5; border-radius: 999px; padding: 4px 10px; }
+  .sync-badge .material-symbols-outlined { font-size: 16px; }
+
+  /* How it works */
+  .how { padding: 96px 0; background: #fff; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step { background: #f8f9ff; border: 1px solid #e5eeff; border-radius: 16px; padding: 32px 28px; }
+  .step .ico { width: 48px; height: 48px; border-radius: 12px; background: #fff; color: #0051d5; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,16,56,.06); margin-bottom: 18px; }
+  .step small { font-weight: 700; color: #0051d5; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; }
+  .step h3 { font-size: 20px; margin: 6px 0 10px; }
+  .step p { font-size: 15px; }
+
+  /* FAQ */
+  .faq { padding: 96px 0; background: #f8f9ff; }
+  .faq-wrap { max-width: 760px; margin: 0 auto; }
+  details { background: #fff; border: 1px solid #e5eeff; border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; }
+  details summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #001038; font-size: 16px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary .material-symbols-outlined { transition: transform .2s; color: #44464f; }
+  details[open] summary .material-symbols-outlined { transform: rotate(180deg); }
+  details p { margin-top: 12px; font-size: 15px; }
+
+  /* Final CTA + form */
+  .cta-wrap { background: #f8f9ff; padding: 96px 32px; }
+  .cta-box { background: #0f2557; color: #dbe1ff; border-radius: 24px; padding: 80px 64px; text-align: center; box-shadow: 0 20px 50px -12px rgba(15,37,87,.1), 0 4px 16px -4px rgba(15,37,87,.06); max-width: 1216px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .cta-box .eyebrow { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #dbe1ff; }
+  .cta-box h2 { color: #fff; font-size: 44px; line-height: 1.15; letter-spacing: -0.9px; font-weight: 700; }
+  .cta-box p { font-size: 18px; max-width: 672px; color: #dbe1ff; }
+  .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; padding-top: 8px; }
+
+  .lead-form {
+    width: 100%; max-width: 560px; background: #fff; color: #44464f; border-radius: 16px; padding: 28px; text-align: left;
+    margin-top: 8px;
+  }
+  .lead-form h3 { font-size: 20px; margin-bottom: 4px; }
+  .lead-form > p { font-size: 14px; margin-bottom: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: 13px; font-weight: 600; color: #001038; }
+  .field input {
+    padding: 12px 14px; border: 1px solid #c5c6d0; border-radius: 8px; font-size: 15px; color: #0b1c30; background: #fff; outline: none;
+  }
+  .field input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .lead-form .btn { width: 100%; }
+  .form-status { margin-top: 14px; font-size: 14px; font-weight: 600; min-height: 20px; }
+  .form-status.ok { color: #047857; }
+  .form-status.err { color: #b91c1c; }
+
+  /* Footer */
+  footer { background: #fff; border-top: 1px solid rgba(197,198,208,0.6); padding: 57px 0 40px; }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .foot-grid p { font-size: 14px; max-width: 280px; margin-top: 12px; }
+  .foot-col h4 { font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; color: #001038; margin-bottom: 14px; }
+  .foot-col a { display: block; font-size: 14px; margin-bottom: 10px; }
+  .foot-col a:hover { color: #0051d5; }
+  .foot-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid #eef0ff; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .nav-links { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .hero h1 { font-size: 48px; }
+    .split-grid { gap: 40px; }
+    .pipeline { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .split-grid, .analytics { grid-template-columns: 1fr; }
+    .split-grid.reverse .split-copy { order: 0; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .cta-box { padding: 56px 28px; }
+    .cta-box h2, .section-head h2, .split-copy h2 { font-size: 34px; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    .nav-signin { display: none; }
+    .nav-actions .btn { display: none; }
+    .hero { padding: 56px 0 64px; }
+    .hero h1 { font-size: 36px; letter-spacing: -1px; }
+    .hero p.lead { font-size: 16px; }
+    .workspace { grid-template-columns: 1fr; }
+    .sidebar { flex-direction: row; overflow-x: auto; padding: 12px; }
+    .sidebar .item { white-space: nowrap; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .trow { grid-template-columns: 1.4fr 1fr; }
+    .trow > :nth-child(3), .trow > :nth-child(4) { display: none; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .pipeline { grid-template-columns: 1fr 1fr; }
+    .cards-2 { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .cta-wrap { padding: 56px 16px; }
+    .cta-box h2 { font-size: 28px; }
+    .split, .how, .faq, .stats { padding: 64px 0; }
+    .section-head h2, .split-copy h2 { font-size: 28px; }
+    .lead-form { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Navigation Bar -->
+<header>
+  <div class="container nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark"><span class="material-symbols-outlined">track_changes</span></span>
+      <span class="brand-name">CareerTrack</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#applications">Applications</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#interviews">Interviews</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="nav-signin">Sign in</a>
+      <a href="#get-audit" class="btn btn-primary btn-sm">Start tracking free</a>
+      <button class="menu-toggle" aria-label="Menu"><span class="material-symbols-outlined">menu</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 2. Hero Section with Dashboard Preview -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow"><span class="material-symbols-outlined" style="font-size:14px">rocket_launch</span> Built for college recruiting</span>
+      <h1>Land your next internship or grad role without <span>spreadsheet chaos</span></h1>
+      <p class="lead">CareerTrack brings every application, recruiter follow-up, online assessment deadline, and interview round into one calm workspace designed for college students and recent graduates.</p>
+      <div class="hero-actions">
+        <a href="#get-audit" class="btn btn-primary"><span class="material-symbols-outlined" style="font-size:18px">rocket_launch</span> Start tracking free</a>
+        <a href="#applications" class="btn btn-secondary"><span class="material-symbols-outlined" style="font-size:18px">play_circle</span> Explore live demo</a>
+      </div>
+      <p class="hero-meta">Free with any .edu email · No credit card required · Import CSV in 30 seconds</p>
+
+      <!-- Hero Dashboard UI Mockup -->
+      <div class="mockup" aria-label="CareerTrack dashboard preview">
+        <div class="browser-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url-pill">app.careertrack.io/workspace/fall-2026</span>
+        </div>
+        <div class="workspace">
+          <aside class="sidebar">
+            <div style="font-size:12px;color:#c5c6d0;padding:4px 10px 10px">Fall 2026 Cycle</div>
+            <div class="item active"><span class="material-symbols-outlined">dashboard</span> Overview</div>
+            <div class="item"><span class="material-symbols-outlined">work_outline</span> Applications <span style="margin-left:auto">42</span></div>
+            <div class="item"><span class="material-symbols-outlined">event</span> Interviews</div>
+            <div class="item"><span class="material-symbols-outlined">bar_chart</span> Analytics</div>
+            <div class="item"><span class="material-symbols-outlined">description</span> Resumes</div>
+          </aside>
+          <div class="canvas">
+            <h4>Main Dashboard</h4>
+            <div class="kpis">
+              <div class="kpi"><small>Active applications</small><strong>42</strong><em>+9 this week</em></div>
+              <div class="kpi"><small>Interviews booked</small><strong>8</strong><em>2 final rounds</em></div>
+              <div class="kpi"><small>Response rate</small><strong>38%</strong><em>+12% vs. avg</em></div>
+              <div class="kpi"><small>Offers received</small><strong>1</strong><em>Deadline Nov 15</em></div>
+            </div>
+            <div class="table">
+              <div class="trow head"><div>Recent pipeline activity</div><div>Status</div><div>Location</div><div>Next milestone</div></div>
+              <div class="trow"><div class="co"><span class="avatar">ST</span> Stripe · Software Engineer Intern</div><div><span class="pill pill-blue">Interviewing</span></div><div>San Francisco, CA</div><div>Oct 21 · Tech Screen</div></div>
+              <div class="trow"><div class="co"><span class="avatar">FG</span> Figma · Product Design Intern</div><div><span class="pill pill-green">Offer Received</span></div><div>New York, NY</div><div>Sign by Nov 15</div></div>
+              <div class="trow"><div class="co"><span class="avatar">DD</span> Datadog · New Grad Backend Engineer</div><div><span class="pill pill-amber">Applied</span></div><div>Boston, MA</div><div>OA due Oct 24</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Achievement and Statistics Section -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Trusted by students turning applications into offers</span>
+        <h2>From freshman summer internships to full-time new grad recruiting</h2>
+        <p>Structured tracking keeps momentum high.</p>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card">
+          <div class="num">148K+</div>
+          <h3>Applications tracked</h3>
+          <p>Logged across software, product, finance, and consulting roles.</p>
+        </article>
+        <article class="stat-card">
+          <div class="num">3.2x</div>
+          <h3>More callbacks</h3>
+          <p>Students who follow up on schedule convert 3x more screens.</p>
+        </article>
+        <article class="stat-card">
+          <div class="num">94%</div>
+          <h3>On-time assessments</h3>
+          <p>Automated reminders prevent missed HackerRank and HireVue windows.</p>
+        </article>
+        <article class="stat-card">
+          <div class="num">420+</div>
+          <h3>University campuses</h3>
+          <p>Used daily by students from state schools, bootcamps, and Ivy leagues.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Job Application Management -->
+  <section class="split" id="applications">
+    <div class="container split-grid">
+      <div class="split-copy">
+        <span class="eyebrow">Application Management</span>
+        <h2>Every application organized, searchable, and filterable in one view</h2>
+        <p>Stop scrolling through broken spreadsheet rows. Filter your pipeline by status, compensation range, or upcoming deadline in a single click.</p>
+        <ul class="checks">
+          <li><span class="material-symbols-outlined">check_circle</span> Instant filtering by stage: Applied, Interviewing, Offer, or Archived</li>
+          <li><span class="material-symbols-outlined">check_circle</span> Store salary bands, job descriptions, and portal links per card</li>
+          <li><span class="material-symbols-outlined">check_circle</span> Priority flags highlight applications with expiring assessments</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tablist" role="tablist" aria-label="Filter applications by status">
+          <button class="tab active" role="tab">All (4)</button>
+          <button class="tab" role="tab">Offer</button>
+          <button class="tab" role="tab">Fall 2026</button>
+        </div>
+        <div class="cards-2">
+          <article class="role"><div class="top"><span class="co-tag">NL</span><span class="pill pill-blue">Applied</span></div><h5>Associate Product Manager Intern</h5><small>Notion · San Francisco · $52/hr</small><div class="role-foot"><span>Oct 19</span></div></article>
+          <article class="role"><div class="top"><span class="co-tag">VR</span><span class="pill pill-blue">Applied</span></div><h5>Frontend Engineering Intern</h5><small>Vercel · Remote · $55/hr</small><div class="role-foot"><span>Oct 16</span></div></article>
+          <article class="role"><div class="top"><span class="co-tag">LN</span><span class="pill pill-green">Offer</span></div><h5>Software Engineer, New Grad</h5><small>Linear · San Francisco · $155k + equity</small><div class="role-foot"><span>Nov 12</span></div></article>
+          <article class="role"><div class="top"><span class="co-tag">RM</span><span class="pill pill-amber">Assessment</span></div><h5>Data Science Intern</h5><small>Ramp · New York · $58/hr</small><div class="role-foot"><span>Oct 22</span></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Company and Job Role Tracking -->
+  <section class="split alt">
+    <div class="container split-grid reverse">
+      <div class="card co-card">
+        <div class="head">
+          <div class="logo">ST</div>
+          <div>
+            <h4>Stripe · Software Engineer Intern</h4>
+            <span class="sub">Platform Infrastructure Team · San Francisco, CA</span>
+          </div>
+        </div>
+        <div class="row-flex">
+          <span class="pill pill-violet">Top Choice</span>
+          <span class="pill pill-blue">Resume attached</span>
+          <span class="pill pill-green">Alumni referral</span>
+        </div>
+        <div class="detail"><strong style="color:#001038">Maya_Lin_SWE_v4.pdf</strong><br />Tailored for backend systems</div>
+        <div class="detail"><span class="material-symbols-outlined" style="font-size:16px;color:#047857;vertical-align:middle">verified_user</span> Submitted referral Oct 10</div>
+        <div class="detail">Focus on distributed API reliability, Ruby/Go fundamentals, and clean debugging during the 45-minute technical pair programming round.</div>
+      </div>
+      <div class="split-copy">
+        <span class="eyebrow">Company and Job Role Tracking</span>
+        <h2>Keep company research, referrals, and resume versions tied to each role</h2>
+        <p>Never scramble before a recruiter call wondering which resume you submitted or which alumni referred you. Every role card holds its full context.</p>
+        <div class="mini-list">
+          <div><div><strong>Resume version map</strong><span>Know the exact PDF you sent to each company.</span></div><span class="material-symbols-outlined" style="color:#0051d5">description</span></div>
+          <div><div><strong>Contact directory</strong><span>Log recruiters, hiring managers, and alumni coffee chats.</span></div><span class="material-symbols-outlined" style="color:#0051d5">group</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Application Status Updates -->
+  <section class="split">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:36px">
+        <span class="eyebrow">Real-Time Pipeline</span>
+        <h2>Track every stage from saved posting to signed offer</h2>
+        <p>Move applications across clear milestones and keep a timestamped history of every email, assessment, and round.</p>
+      </div>
+      <div class="pipeline">
+        <div class="stage"><div class="stage-head">Saved <span class="count">11</span></div><div class="job"><strong>Airbnb · SWE Intern</strong>Opens Oct 25</div></div>
+        <div class="stage"><div class="stage-head">Applied <span class="count">18</span></div><div class="job"><strong>Vercel · Frontend</strong>Applied Oct 16</div></div>
+        <div class="stage"><div class="stage-head">Assessment</div><div class="job"><strong>Datadog · New Grad</strong>CodeSignal due Oct 24</div></div>
+        <div class="stage"><div class="stage-head">Interview</div><div class="job"><strong>Stripe · SWE Intern</strong>Round 2 · Oct 21</div></div>
+        <div class="stage"><div class="stage-head">Offer</div><div class="job"><strong>Figma · Design Intern</strong>Offer letter received</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Dashboard Analytics -->
+  <section class="split alt" id="analytics">
+    <div class="container split-grid">
+      <div class="split-copy">
+        <span class="eyebrow">Dashboard Analytics</span>
+        <h2>Spot what works in your job search with clear conversion analytics</h2>
+        <p>See your weekly application pace, callback rate by resume version, and where candidates drop off, so you can refine your strategy instead of guessing.</p>
+      </div>
+      <div class="card">
+        <div class="analytics">
+          <div>
+            <small style="font-size:12px;font-weight:600;color:#001038">Last 6 weeks · Fall 2026 recruiting</small>
+            <div class="bars" style="margin-top:8px">
+              <div class="bar-col"><div class="bar" style="height:40%"></div><small>W1</small></div>
+              <div class="bar-col"><div class="bar" style="height:55%"></div><small>W2</small></div>
+              <div class="bar-col"><div class="bar" style="height:48%"></div><small>W3</small></div>
+              <div class="bar-col"><div class="bar" style="height:70%"></div><small>W4</small></div>
+              <div class="bar-col"><div class="bar" style="height:78%"></div><small>W5</small></div>
+              <div class="bar-col"><div class="bar" style="height:100%"></div><small>W6</small></div>
+            </div>
+          </div>
+          <div class="funnel">
+            <div class="funnel-row"><div class="label"><span>Applications</span><span>42 (100%)</span></div><div class="funnel-bar"><span style="width:100%"></span></div></div>
+            <div class="funnel-row"><div class="label"><span>Online Assessments</span><span>19 (45%)</span></div><div class="funnel-bar"><span style="width:45%"></span></div></div>
+            <div class="funnel-row"><div class="label"><span>Interviews</span><span>8 (19%)</span></div><div class="funnel-bar"><span style="width:19%"></span></div></div>
+          </div>
+        </div>
+        <div class="rate-row">
+          <div class="rate"><small>Referral callback rate</small><strong>64%</strong></div>
+          <div class="rate"><small>Cold application callback rate</small><strong>24%</strong></div>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#047857;font-weight:600">+28% pace</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Interview Tracking -->
+  <section class="split" id="interviews">
+    <div class="container split-grid reverse">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:#001038;font-family:'Schibsted Grotesk',sans-serif">October 2026</strong>
+          <span class="sync-badge"><span class="material-symbols-outlined">sync</span> Google Calendar synced</span>
+        </div>
+        <div class="cal-grid">
+          <div class="dow">S</div><div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div>
+          <div class="d">12</div><div class="d">13</div><div class="d">14</div><div class="d">15</div><div class="d">16</div><div class="d">17</div><div class="d">18</div>
+          <div class="d">19</div><div class="d">20</div><div class="d hit">21</div><div class="d hit">22</div><div class="d">23</div><div class="d">24</div><div class="d">25</div>
+        </div>
+        <div class="event"><strong>Oct 21 · Stripe Tech Screen</strong>2:00 PM</div>
+        <div class="event" style="border-color:#7c3aed"><strong>Oct 22 · Ramp Case Study</strong>11:30 AM</div>
+        <div class="card" style="margin-top:14px;padding:16px;box-shadow:none;background:#f8f9ff">
+          <div style="font-size:12px;font-weight:700;color:#0051d5">Up Next · In 2 days</div>
+          <h4 style="margin:4px 0">Stripe Technical Screen</h4>
+          <div class="sub" style="font-size:12px">45 min · CoderPad + Video</div>
+          <div style="margin-top:10px">
+            <div class="task"><span class="material-symbols-outlined">check_box</span> Review REST API pagination notes</div>
+            <div class="task"><span class="material-symbols-outlined">check_box_outline_blank</span> Practice 2 string parsing problems</div>
+            <div class="task"><span class="material-symbols-outlined">check_box_outline_blank</span> Prepare questions for engineer</div>
+          </div>
+        </div>
+      </div>
+      <div class="split-copy">
+        <span class="eyebrow">Interview Tracking</span>
+        <h2>Walk into every interview round prepared and on schedule</h2>
+        <p>Pair your recruiting calendar with role-specific prep checklists, past round feedback, and automatic timezone conversion, all synced with Google Calendar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. How It Works -->
+  <section class="how" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Up and running in under three minutes</h2>
+        <p>Built to fit into a busy semester, with no complex setup or manual spreadsheet formulas.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="ico"><span class="material-symbols-outlined">bookmark_add</span></div>
+          <small>Step 1</small>
+          <h3>Save roles in one click</h3>
+          <p>Add internships or new grad postings from LinkedIn, Handshake, or company career pages, or import your existing CSV.</p>
+        </article>
+        <article class="step">
+          <div class="ico"><span class="material-symbols-outlined">view_kanban</span></div>
+          <small>Step 2</small>
+          <h3>Track every online assessment, recruiter screen, and follow-up date</h3>
+          <p>Get automatic reminders before deadlines expire.</p>
+        </article>
+        <article class="step">
+          <div class="ico"><span class="material-symbols-outlined">insights</span></div>
+          <small>Step 3</small>
+          <h3>Double down on what works</h3>
+          <p>Compare the resume versions and referral channels earning interviews, and compare offers side by side.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Frequently Asked Questions -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Frequently asked questions</h2>
+        <p>Everything students ask before switching from spreadsheets to CareerTrack.</p>
+      </div>
+      <div class="faq-wrap">
+        <details open>
+          <summary>Is CareerTrack really free for college students? <span class="material-symbols-outlined">expand_more</span></summary>
+          <p>Yes. Students and recent graduates with a .edu email get unlimited application tracking, interview reminders, and analytics free, with no trial limits.</p>
+        </details>
+        <details>
+          <summary>Can I import my existing Google Sheets or Excel tracker? <span class="material-symbols-outlined">expand_more</span></summary>
+        </details>
+        <details>
+          <summary>Does it work for non-tech majors too? <span class="material-symbols-outlined">expand_more</span></summary>
+        </details>
+        <details>
+          <summary>How does Google Calendar sync work? <span class="material-symbols-outlined">expand_more</span></summary>
+        </details>
+        <details>
+          <summary>Who can see my applications and resume data? <span class="material-symbols-outlined">expand_more</span></summary>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Final CTA Section (with Free Audit button and lead form) -->
+  <div class="cta-wrap" id="get-audit">
+    <div class="cta-box">
+      <span class="eyebrow">Start your recruiting cycle organized</span>
+      <h2>Ready to trade messy<br />spreadsheets for real offers?</h2>
+      <p>Join thousands of students tracking internships and new grad roles with clarity. Set up your workspace in 60 seconds.</p>
+      <div class="cta-actions">
+        <a href="#lead-form" class="btn btn-primary">Create free student account</a>
+        <a href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener" class="btn btn-white">Free Audit ₹2</a>
+        <a href="#" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)">Book campus demo</a>
+      </div>
+
+      <form class="lead-form" id="lead-form" novalidate>
+        <h3>Create your free student account</h3>
+        <p>Enter your details and we'll get your workspace ready.</p>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@university.edu" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Submit</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<!-- 12. Footer -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="brand">
+          <span class="brand-mark"><span class="material-symbols-outlined">track_changes</span></span>
+          <span class="brand-name">CareerTrack</span>
+        </a>
+        <p>The student job application tracker built to turn recruiting chaos into clear, measurable progress.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#applications">Application board</a>
+        <a href="#analytics">Pipeline analytics</a>
+        <a href="#interviews">Interview calendar</a>
+        <a href="#">CSV importer</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="#">Student recruiting guide</a>
+        <a href="#">Resume checklist</a>
+        <a href="#">Campus career centers</a>
+        <a href="#">Help center</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#">About CareerTrack</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+        <a href="#">Contact support</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 CareerTrack Inc. All rights reserved.</span>
+      <span>Made for students, graduates, and early-career builders.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Google Apps Script web app URL (deployed)
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvDi3PWSCzvHjyMP1Lam89E10K2kDi3Gu-NYxssuu0aO8oOGQDRvvWyEljl64e5YsyhA/exec";
+
+    var form = document.getElementById("lead-form");
+    var statusEl = document.getElementById("form-status");
+    var submitBtn = document.getElementById("submit-btn");
+
+    function showSuccess() {
+      statusEl.className = "form-status ok";
+      statusEl.textContent = "Thanks! Your details were submitted.";
+      form.reset();
+      submitBtn.disabled = false;
+    }
+
+    function showError() {
+      statusEl.className = "form-status err";
+      statusEl.textContent = "Something went wrong. Please try again.";
+      submitBtn.disabled = false;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        statusEl.className = "form-status err";
+        statusEl.textContent = "Please fill in name, email and phone.";
+        return;
+      }
+
+      statusEl.className = "form-status";
+      statusEl.textContent = "Submitting…";
+      submitBtn.disabled = true;
+
+      // Build URL: script_url + "?" + URLSearchParams({ name, email, phone })
+      var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+      // Opaque response (no-cors). Do not read the response or status.
+      fetch(url, { method: "get", mode: "no-cors" })
+        .then(function () { showSuccess(); })
+        .catch(function () { showError(); });
+    });
+  })();
+</script>
+
+</body>
+</html>
